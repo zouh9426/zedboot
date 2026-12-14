@@ -4,6 +4,9 @@
 
 ## [Unreleased] - 2026-08-17
 
+- 短规范与模板同步任务归档门槛。开局复用已有设计，避免把可选的设计检索变成固定前置条件。
+- 对齐最终验收与日常 Git 收尾，减少重复确认。局部验收、仅本地和只提 PR 保持原范围，正式发布单独授权。核对模板时发现开局和部署说明仍把推送与上线绑定，已同步修正。零引用仅作为清理候选。
+
 - **发布纪律修正：GitHub Release 只在 minor 版本创建**。AGENTS.md 迭代纪律第 2 条原口径"每个正式版本打 tag 并建 GitHub Release"导致 0.5.x 系列两天内连发 8 个 patch Release、0.3.0→0.5.0 一小时内连发三个 minor，Release 被当成了 commit 用。改为：tag 纪律不变（每个正式版本照常打 tag），GitHub Release 只在 minor 版本（0.x.0）创建，patch 变更随下一个 minor 的 Release notes 汇总；紧急热修可例外，须在 CHANGELOG 写明理由。理由：Release 会通知 watcher 并出现在订阅 feed，patch 级噪音对关注者无价值；tag 已足够承担版本快照标记职责。
 
 ## [0.8.1] - 2026-08-15
