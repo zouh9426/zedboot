@@ -17,7 +17,7 @@
 - 完整参考版（`references/project-rules-reference.md`）默认**不复制进项目**；此时 AGENTS.md 里"完整参考版位置"一行注明"未随项目安装，见 zedboot skill 的 references/ 目录"。用户明确要求随项目安装时，复制到 `docs/reference/PROJECT_RULES_REFERENCE.md` 并改写该行。
 - 项目模式写入 PROJECT_INDEX 与 PROJECT_STATE；项目代码确定后，TODO 第一个任务 = 本项目的上线 Checklist（可部署项目）或第一个真实任务。
 - 只创建当前实际需要的目录，不机械全建（管理规范 §4 自适应目录规则）。
-- **Git 与隐私防线（所有启用 Git 的项目；可部署/混合默认启用，无部署项目按 Phase 0.B 的选择）**：初始化本地仓库 + `main` 分支 + 首次 commit，按 Phase 0.B 关联私有远程（**此时不 push**——push 随首次发布进行）；`.gitignore` 必须含 `.env*`（附 `!.env.example` / `!.env.sample` / `!.env.template` 例外行，保证模板文件可入库）、`data/`、`backups/`、`docs/private/`；安装 pre-push 隐私闸门（`assets/hooks/pre-push.tmpl` 复制为 `.git/hooks/pre-push` 并 `chmod +x`，**安装时把模板顶部的 `<项目名>` 替换为项目名**（未替换时闸门自动降级，仅放行目录名派生路径）；**服务器账号无需安装时配置**——闸门运行时读取 `docs/private/deploy.env` 的 `DEPLOY_USER`（`ops.md`「机器可读字段」为旧项目 fallback；三事实分离，见 `info-collection.md` 存储纪律）；已存在则不覆盖，提示人工合并；`.git/hooks` 不随 clone 携带，新机器/重新克隆后重跑本步骤重装）；装完探测 `git config core.hooksPath`——非空时 `.git/hooks` 会被整体忽略，须确认该 hooksPath 下的全局钩子会链式调用项目级钩子，无法确认则醒目警告用户并把结论记入 PROJECT_STATE（结论用 `~/…` 相对表达，不写本机绝对路径——入库文件纪律））。
+- **Git 与隐私防线（所有启用 Git 的项目；可部署/混合默认启用，无部署项目按 Phase 0.B 的选择）**：初始化本地仓库 + `main` 分支 + 首次 commit，按 Phase 0.B 关联私有远程（初始化本身不授权推送。后续按精简规范第 8 章核对日常最终验收与明确同步授权）；`.gitignore` 必须含 `.env*`（附 `!.env.example` / `!.env.sample` / `!.env.template` 例外行，保证模板文件可入库）、`data/`、`backups/`、`docs/private/`；安装 pre-push 隐私闸门（`assets/hooks/pre-push.tmpl` 复制为 `.git/hooks/pre-push` 并 `chmod +x`，**安装时把模板顶部的 `<项目名>` 替换为项目名**（未替换时闸门自动降级，仅放行目录名派生路径）；**服务器账号无需安装时配置**——闸门运行时读取 `docs/private/deploy.env` 的 `DEPLOY_USER`（`ops.md`「机器可读字段」为旧项目 fallback；三事实分离，见 `info-collection.md` 存储纪律）；已存在则不覆盖，提示人工合并；`.git/hooks` 不随 clone 携带，新机器/重新克隆后重跑本步骤重装）；装完探测 `git config core.hooksPath`——非空时 `.git/hooks` 会被整体忽略，须确认该 hooksPath 下的全局钩子会链式调用项目级钩子，无法确认则醒目警告用户并把结论记入 PROJECT_STATE（结论用 `~/…` 相对表达，不写本机绝对路径——入库文件纪律））。
 
 ## 2. 装部署体系（可部署/混合项目）
 
@@ -34,7 +34,7 @@
 
 ## 3. 装 UI 体系（项目有界面时）
 
-- 调起自检通过的 zedui，进入它的 Phase 0（提问 → UUPM 出方案 → 用户确认 → 生成 DESIGN.md）。zedboot 不碰 UI 内容本身。
+- 调用已定位的 zedui，仅委托建立或核对项目根 DESIGN.md。先复用已有设计、组件和用户决定。只有缺少依据时才按需检索 UI UX Pro Max，缺少可选目录不阻断已有界面。实质性设计选择由用户确认，zedboot 不改写 UI 规范。
 - 完成后三件事：确认 `DESIGN.md` 落盘在项目根；登记进 PROJECT_INDEX；AGENTS.md 的"UI 规范"行就位（模板已带，确认内容语言一致）。
 - 若用户选择把 UI Phase 0 延后（不在 init 当场做）：登记 TODO 任务，AGENTS.md 的"UI 规范"行保留但注明"DESIGN.md 尚未生成，见 <任务编号>"，INDEX 的「图片与设计」表状态写"待生成"。
 
